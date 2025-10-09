@@ -8,6 +8,13 @@ private String name;
 private float hoursWorked;
 private float payRate;
 
+public Employee(){
+    this.employeeId=0;
+    this.name="";
+    this.hoursWorked=0;
+    this.payRate=0;
+}
+
     public Employee(int employeeId, float payRate, float hoursWorked, String name) {
         this.employeeId = employeeId;
         this.payRate = payRate;
@@ -47,5 +54,19 @@ private float payRate;
         this.name = name;
     }
 
+    public double getGrossPay(){
+        double grossPay = this.hoursWorked * this.payRate;
+        return grossPay;
+    }
 
+    @Override
+    public String toString() {
+        final StringBuilder sb = new StringBuilder("Employee{");
+        sb.append("employeeId=").append(employeeId);
+        sb.append(", name='").append(name).append('\'');
+        sb.append(", hoursWorked=").append(hoursWorked);
+        sb.append(", payRate=").append(payRate);
+        sb.append('}');
+        return sb.toString();
+    }
 }
